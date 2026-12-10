@@ -1,5 +1,7 @@
-const CACHE = "canteen-list-v1";
-const FILES = ["./", "index.html", "logo.png", "icon-192.png", "icon-512.png", "manifest.json"];
+const CACHE = "canteen-list-v2";
+const FILES = ["./", "index.html", "app.js", "firebase.js", "logo.png", "icon-192.png", "icon-512.png", "manifest.json",
+  "fonts/baloo-chettan-2-latin-400-normal.woff2", "fonts/baloo-chettan-2-latin-600-normal.woff2", "fonts/baloo-chettan-2-latin-700-normal.woff2",
+  "fonts/baloo-chettan-2-malayalam-400-normal.woff2", "fonts/baloo-chettan-2-malayalam-600-normal.woff2", "fonts/baloo-chettan-2-malayalam-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))));

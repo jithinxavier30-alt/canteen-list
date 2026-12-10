@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function cfg(n) { return get(/databases/$(database)/documents/config/$(n)).data; }
+    function hasSess() { return exists(/databases/$(database)/documents/sessions/$(request.auth.uid)); }
+    function sess() { return get(/databases/$(database)/documents/sessions/$(request.auth.uid)).data; }
+    function staff() { return signedIn() && hasSess() && sess().get('pin', '') == cfg('staff').pin; }
+    function admin() { return signedIn() && hasSess() && sess().get('admin', '') == cfg('admin').pin; }
+    function okList() { return staff() && request.resource.data.items.size() > 0; }
+
+    match /config/staff {
+      allow update: if admin()
+        && request.resource.data.keys().hasOnly(['pin'])
+        && request.resource.data.pin is string
+        && request.resource.data.pin.size() == 6;
+    }
+    match /sessions/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    match /lists/{tab}       { allow read: if staff(); allow write: if okList(); }
+    match /test_lists/{tab}  { allow read: if staff(); allow write: if okList(); }
+    match /orders/{tab}      { allow read, write: if staff(); }
+    match /test_orders/{tab} { allow read, write: if staff(); }
+    match /log/{id}          { allow read, create: if staff(); }
+    match /test_log/{id}     { allow read, create: if staff(); }
+  }
+}
