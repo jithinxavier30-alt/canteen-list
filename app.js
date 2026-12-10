@@ -616,4 +616,4 @@ function enter(){ready=true;resubscribe();wake();const pd=ls.get("cl_pending",""
   sp.classList.add("out");setTimeout(()=>sp.remove(),600);
   if(ok)enter();
 })();
-if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});
