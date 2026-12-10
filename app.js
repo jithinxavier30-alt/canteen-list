@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "2.1";
+const VERSION = "2.2";
 const FB_CONFIG = {
   apiKey: "AIzaSyC0-OTISToQRkkPWRAdplDH2E2MpzzsD0o",
   authDomain: "canteen-list-7d64f.firebaseapp.com",
