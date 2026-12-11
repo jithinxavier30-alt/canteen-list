@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "2.2";
+const VERSION = "2.3";
 const FB_CONFIG = {
   apiKey: "AIzaSyC0-OTISToQRkkPWRAdplDH2E2MpzzsD0o",
   authDomain: "canteen-list-7d64f.firebaseapp.com",
@@ -237,7 +237,7 @@ function drawTop(){
   const pager=$("pager");pager.innerHTML="";
   if(!e.length){
     const last=S.orders[T()].last||{},n=Object.keys(last).filter(id=>findItem(T(),id)&&!findItem(T(),id).del).length;
-    rows.innerHTML=`<div class="empty"><div>Nothing entered yet.<br>Type the quantity below and tap <b>NEXT</b>.<br>Empty box + NEXT skips the item.</div>${n?`<button class="nb" id="repeatBtn">↻ Repeat last order (${n} items)</button>`:""}</div>`;
+    rows.innerHTML=`<div class="empty"><div><b>Nothing entered yet.</b><br>Type the quantity below and tap <b>NEXT</b>.<br>Empty box + NEXT skips the item.</div>${n?`<button class="nb" id="repeatBtn">↻ Repeat last order (${n} items)</button>`:""}</div>`;
     if(n)$("repeatBtn").onclick=repeatLast;
     return;
   }
